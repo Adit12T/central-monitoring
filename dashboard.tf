@@ -1,7 +1,7 @@
 # One dashboard = single pane of glass. Widgets for skipped groups are left out.
 
 locals {
-  r = data.aws_region.current.name
+  r = data.aws_region.current.region
 
   all_alarm_arns = concat(
     [for a in aws_cloudwatch_metric_alarm.this : a.arn],
