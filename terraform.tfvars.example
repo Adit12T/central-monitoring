@@ -1,0 +1,12 @@
+region  = "us-west-2"
+project = "ha-web"
+env     = "dev"
+
+critical_emails = ["oncall@example.com"]
+warning_emails  = ["team@example.com"]
+
+# From the HA web app stack outputs (aws_lb.arn_suffix, aws_lb_target_group.arn_suffix, aws_autoscaling_group.name)
+alb_arn_suffix          = "app/ha-web-alb/0123456789abcdef"
+target_group_arn_suffix = "targetgroup/ha-web-tg/0123456789abcdef"
+asg_name                = "ha-web-asg"
+asg_min_size            = 2

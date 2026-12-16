@@ -11,12 +11,12 @@ Include what you found, how to reproduce it, and the impact you expect. I aim to
 
 ## Scope
 
-This is a portfolio project. It ships with synthetic sample data only and holds no real
+This is a portfolio project. It holds no real
 customer data, credentials or secrets. Any secrets must come from environment variables or a secrets manager, never from the repository.
 
 ## How this repository is protected
 
-- Code scanning (CodeQL) will be added when code is added.
-- Dependabot checks dependencies and GitHub Actions for updates.
+- CI runs `terraform fmt`, `validate` and `test` on every pull request. (CodeQL does not support Terraform.)
+- Dependabot checks the Terraform AWS provider and GitHub Actions for updates.
 - Secret scanning with push protection blocks committed credentials.
 - Workflows run with read-only repository permissions.
