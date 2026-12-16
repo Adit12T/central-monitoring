@@ -1,0 +1,46 @@
+name: terraform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  TF_VERSION: "1.9.8"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Install Terraform from HashiCorp releases and verify the checksum.
+      # No third-party setup action.
+      - name: Install Terraform
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          base="https://releases.hashicorp.com/terraform/${TF_VERSION}"
+          zip="terraform_${TF_VERSION}_linux_amd64.zip"
+          curl -fsSLO "$base/$zip"
+          curl -fsSLO "$base/terraform_${TF_VERSION}_SHA256SUMS"
+          grep " $zip\$" "terraform_${TF_VERSION}_SHA256SUMS" | sha256sum -c -
+          unzip -q "$zip" -d "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      - name: Init
+        run: terraform init -backend=false -input=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Test (mock AWS provider, no credentials)
+        run: terraform test
